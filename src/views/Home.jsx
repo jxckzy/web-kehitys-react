@@ -10,7 +10,7 @@ const Home = () => {
 
   // ensimmäisessä renderöinnissä dataa ei ole vielä haettu
   // siksi tyhjä array
-  const {mediaArray} = useMedia();
+  const {mediaArray, deleteMedia, modifyMedia} = useMedia();
 
   return (
     <>
@@ -35,6 +35,8 @@ const Home = () => {
               item={item}
               selectedItem={selectedItem}
               setSelectedItem={setSelectedItem}
+              deleteMedia={deleteMedia}
+              modifyMedia={modifyMedia}
             />
           ))}
         </tbody>

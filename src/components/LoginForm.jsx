@@ -20,12 +20,20 @@ const LoginForm = () => {
   const {handleInputChange, handleSubmit} = useForm(doLogin, initValues);
 
   return (
-    <>
-      <h2>Login</h2>
-      <form onSubmit={handleSubmit}>
-        <div>
-          <label htmlFor="loginuser">Username</label>
+    <div>
+      <h2 className="mb-6 text-2xl font-semibold tracking-normal text-[color:var(--text-h)]">
+        Login
+      </h2>
+      <form className="space-y-4" onSubmit={handleSubmit}>
+        <div className="space-y-1.5">
+          <label
+            className="block text-sm font-medium text-[color:var(--text-h)]"
+            htmlFor="loginuser"
+          >
+            Username
+          </label>
           <input
+            className="w-full rounded-lg border border-[color:var(--border)] bg-[var(--bg)] px-3 py-2.5 text-[color:var(--text-h)] outline-none transition placeholder:text-[color:var(--text)] focus:border-[color:var(--accent)] focus:ring-2 focus:ring-[var(--accent-bg)]"
             name="username"
             type="text"
             id="loginuser"
@@ -33,9 +41,15 @@ const LoginForm = () => {
             autoComplete="username"
           />
         </div>
-        <div>
-          <label htmlFor="loginpassword">Password</label>
+        <div className="space-y-1.5">
+          <label
+            className="block text-sm font-medium text-[color:var(--text-h)]"
+            htmlFor="loginpassword"
+          >
+            Password
+          </label>
           <input
+            className="w-full rounded-lg border border-[color:var(--border)] bg-[var(--bg)] px-3 py-2.5 text-[color:var(--text-h)] outline-none transition placeholder:text-[color:var(--text)] focus:border-[color:var(--accent)] focus:ring-2 focus:ring-[var(--accent-bg)]"
             name="password"
             type="password"
             id="loginpassword"
@@ -43,9 +57,14 @@ const LoginForm = () => {
             autoComplete="current-password"
           />
         </div>
-        <button type="submit">Login</button>
+        <button
+          className="inline-flex w-full items-center justify-center rounded-lg bg-[var(--accent)] px-4 py-2.5 font-semibold text-white transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--accent)]"
+          type="submit"
+        >
+          Login
+        </button>
       </form>
-    </>
+    </div>
   );
 };
 
