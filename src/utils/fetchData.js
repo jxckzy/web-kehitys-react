@@ -4,11 +4,14 @@
  * @async
  * @param {string} url - the url to fetch data from
  * @param {object} options - fetch options
- * @return {Promise<object>} - the fetched data as a JS object
+ * @return {Promise<object|null>} - the fetched data as a JS object
  */
 const fetchData = async (url, options = {}) => {
   // console.log('fetching data from url: ', url);
   const response = await fetch(url, options);
+  if (response.status === 204) {
+    return null;
+  }
   const json = await response.json();
   if (!response.ok) {
     // console.log('json', json);

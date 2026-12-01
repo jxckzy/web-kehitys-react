@@ -57,7 +57,38 @@ const useMedia = () => {
     return mediaResponse;
   };
 
-  return {mediaArray, postMedia};
+  const deleteMedia = async (mediaId, token) => {
+    const fetchOptions = {
+      method: 'DELETE',
+      headers: {
+        Authorization: 'Bearer ' + token,
+      },
+    };
+
+    return await fetchData(`${MEDIA_API}/media/${mediaId}`, fetchOptions);
+  };
+
+  const modifyMedia = async (mediaId, media, token) => {
+    const mediaData = {
+      title: media.title,
+      description: media.description,
+      filename: media.filename,
+      media_type: media.media_type,
+      filesize: media.filesize,
+    };
+    const fetchOptions = {
+      method: 'PUT',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: 'Bearer ' + token,
+      },
+      body: JSON.stringify(mediaData),
+    };
+
+    return await fetchData(`${MEDIA_API}/media/${mediaId}`, fetchOptions);
+  };
+
+  return {mediaArray, postMedia, deleteMedia, modifyMedia};
 };
 
 /**
