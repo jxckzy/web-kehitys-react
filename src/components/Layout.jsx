@@ -15,40 +15,66 @@ const Layout = () => {
   }, [handleAutoLogin]);
 
   const sitename = 'My App';
-  const style = {
-    color: 'red',
-    fontSize: '24px',
-  };
 
   return (
     <>
       <header>
-        <h1 style={style}>{sitename}</h1>
+        <h1 className="text-2xl text-red-600">{sitename}</h1>
         <p className="subtitle">Tässä on yksinkertainen sovellukseni.</p>
         <nav>
-          <div>Hei {user?.username ?? 'vierailija'}!</div>
-          <ul>
+          <div className="mb-3">Hei {user?.username ?? 'vierailija'}!</div>
+          <ul className="m-0 mb-6 flex list-none justify-center gap-3 p-0 max-[480px]:flex-wrap *:list-none">
             <li>
-              <Link to="/">Home</Link>
+              <Link
+                className="block rounded-full border border-[color:var(--accent-border)] bg-[var(--bg)] px-5 py-2.5 font-semibold text-[color:var(--text-h)] no-underline shadow-[var(--shadow)] transition duration-150 ease-in-out hover:-translate-y-0.5 hover:border-[color:var(--accent)] hover:bg-[var(--accent-bg)] focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-[color:var(--accent)]"
+                to="/"
+              >
+                Home
+              </Link>
             </li>
             <li>
-              <Link to="/demo">Demo</Link>
+              <Link
+                className="block rounded-full border border-[color:var(--accent-border)] bg-[var(--bg)] px-5 py-2.5 font-semibold text-[color:var(--text-h)] no-underline shadow-[var(--shadow)] transition duration-150 ease-in-out hover:-translate-y-0.5 hover:border-[color:var(--accent)] hover:bg-[var(--accent-bg)] focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-[color:var(--accent)]"
+                to="/demo"
+              >
+                Demo
+              </Link>
             </li>
             {!isLoading && user ? (
               <>
                 <li>
-                  <Link to="/profile">Profile</Link>
+                  <Link
+                    className="block rounded-full border border-[color:var(--accent-border)] bg-[var(--bg)] px-5 py-2.5 font-semibold text-[color:var(--text-h)] no-underline shadow-[var(--shadow)] transition duration-150 ease-in-out hover:-translate-y-0.5 hover:border-[color:var(--accent)] hover:bg-[var(--accent-bg)] focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-[color:var(--accent)]"
+                    to="/profile"
+                  >
+                    Profile
+                  </Link>
                 </li>
                 <li>
-                  <Link to="/upload">Upload</Link>
+                  <Link
+                    className="block rounded-full border border-[color:var(--accent-border)] bg-[var(--bg)] px-5 py-2.5 font-semibold text-[color:var(--text-h)] no-underline shadow-[var(--shadow)] transition duration-150 ease-in-out hover:-translate-y-0.5 hover:border-[color:var(--accent)] hover:bg-[var(--accent-bg)] focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-[color:var(--accent)]"
+                    to="/upload"
+                  >
+                    Upload
+                  </Link>
                 </li>
                 <li>
-                  <Link to="/logout">Logout</Link>
+                  <Link
+                    className="block rounded-full border border-[color:var(--accent-border)] bg-[var(--bg)] px-5 py-2.5 font-semibold text-[color:var(--text-h)] no-underline shadow-[var(--shadow)] transition duration-150 ease-in-out hover:-translate-y-0.5 hover:border-[color:var(--accent)] hover:bg-[var(--accent-bg)] focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-[color:var(--accent)]"
+                    to="/logout"
+                  >
+                    Logout
+                  </Link>
                 </li>
               </>
             ) : !isLoading ? (
               <li>
-                <Link to="/login">Login</Link>
+                <Link
+                  className="block rounded-full border border-[color:var(--accent-border)] bg-[var(--bg)] px-5 py-2.5 font-semibold text-[color:var(--text-h)] no-underline shadow-[var(--shadow)] transition duration-150 ease-in-out hover:-translate-y-0.5 hover:border-[color:var(--accent)] hover:bg-[var(--accent-bg)] focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-[color:var(--accent)]"
+                  to="/login"
+                >
+                  Login
+                </Link>
               </li>
             ) : null}
           </ul>

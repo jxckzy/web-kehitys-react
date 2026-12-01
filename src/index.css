@@ -1,32 +1,77 @@
-:root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+@import "tailwindcss";
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
+@layer base {
+  :root {
+    --text: #6b6375;
+    --text-h: #08060d;
+    --bg: #fff;
+    --border: #e5e4e7;
+    --code-bg: #f4f3ec;
+    --accent: #aa3bff;
+    --accent-bg: rgba(170, 59, 255, 0.1);
+    --accent-border: rgba(170, 59, 255, 0.5);
+    --social-bg: rgba(244, 243, 236, 0.5);
+    --shadow:
+      rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
 
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+    --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
+    --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
+    --mono: ui-monospace, Consolas, monospace;
+
+    @apply font-[var(--sans)] text-[18px] tracking-[0.18px] text-[color:var(--text)] bg-[var(--bg)] antialiased [font-synthesis:none] [text-rendering:optimizeLegibility];
+    line-height: 145%;
+    color-scheme: light dark;
+  }
+
+  #root {
+    @apply w-[1440px] max-w-full mx-auto text-center border-x border-[color:var(--border)] min-h-[100svh] flex flex-col box-border px-[clamp(16px,4vw,48px)] py-8;
+  }
 
   @media (max-width: 1024px) {
-    font-size: 16px;
+    :root {
+      @apply text-base;
+      line-height: 145%;
+    }
+  }
+
+  @media (max-width: 720px) {
+    #root {
+      @apply px-3 py-6;
+    }
+  }
+
+  body {
+    @apply m-0;
+  }
+
+  h1,
+  h2 {
+    @apply font-[var(--heading)] font-medium text-[color:var(--text-h)];
+  }
+
+  h1 {
+    @apply my-8 text-[56px] tracking-[-1.68px];
+
+    @media (max-width: 1024px) {
+      @apply my-5 text-4xl;
+    }
+  }
+
+  h2 {
+    @apply mb-4 text-2xl tracking-[-0.24px];
+    line-height: 118%;
+
+    @media (max-width: 1024px) {
+      @apply text-xl;
+    }
+  }
+
+  p {
+    @apply m-0;
+  }
+
+  button {
+    font: inherit;
   }
 }
 
@@ -50,55 +95,6 @@
   }
 }
 
-body {
-  margin: 0;
-}
-
-#root {
-  width: 1440px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
-}
-
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
-}
-
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
-}
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
-}
-p {
-  margin: 0;
-}
-
-button {
-  font: inherit;
-}
-
 code,
 .counter {
   font-family: var(--mono);
@@ -120,10 +116,6 @@ html body {
     var(--bg);
 }
 
-#root {
-  padding: 32px clamp(16px, 4vw, 48px);
-}
-
 h1.otsikko {
   color: var(--text-h);
   margin-bottom: 4px;
@@ -132,10 +124,6 @@ h1.otsikko {
 .subtitle {
   color: var(--text);
   margin-bottom: 36px;
-}
-
-h2 {
-  margin-bottom: 16px;
 }
 
 table {
@@ -267,10 +255,6 @@ dialog[open] p {
 }
 
 @media (max-width: 720px) {
-  #root {
-    padding: 24px 12px;
-  }
-
   table {
     display: block;
     overflow-x: auto;
@@ -289,48 +273,6 @@ dialog[open] p {
 
   dialog[open] {
     padding: 18px;
-  }
-}
-
-nav ul {
-  display: flex;
-  justify-content: center;
-  gap: 12px;
-  list-style: none;
-  margin: 0 0 24px;
-  padding: 0;
-}
-
-nav a {
-  display: block;
-  padding: 10px 20px;
-  border: 1px solid var(--accent-border);
-  border-radius: 999px;
-  background: var(--bg);
-  color: var(--text-h);
-  font-weight: 600;
-  text-decoration: none;
-  box-shadow: var(--shadow);
-  transition:
-    background-color 160ms ease,
-    border-color 160ms ease,
-    transform 160ms ease;
-}
-
-nav a:hover {
-  background: var(--accent-bg);
-  border-color: var(--accent);
-  transform: translateY(-2px);
-}
-
-nav a:focus-visible {
-  outline: 3px solid var(--accent);
-  outline-offset: 3px;
-}
-
-@media (max-width: 480px) {
-  nav ul {
-    flex-wrap: wrap;
   }
 }
 
