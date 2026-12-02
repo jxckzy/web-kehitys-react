@@ -1,6 +1,7 @@
 import {useLocation, useNavigate} from 'react-router';
 import {useUser} from '../hooks/apiHooks';
 import {useState} from 'react';
+import Likes from '../components/Likes';
 
 const Single = () => {
   // haetaa erikseen lisädataa omistajasta, kun sen käyttäjänimeä klikataan käyttäen
@@ -22,6 +23,7 @@ const Single = () => {
   return (
     <>
       <h2>Single media file</h2>
+      <Likes key={item.media_id} media_id={item.media_id} />
       <h3>{item.title}</h3>
       {item.media_type.startsWith('image') ? (
         <img src={item.filename} alt={item.description} />
