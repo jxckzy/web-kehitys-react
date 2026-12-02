@@ -1,3 +1,5 @@
+import Likes from './Likes';
+
 const SingleView = (props) => {
   const {item, setSelectedItem} = props;
   return (
@@ -10,6 +12,7 @@ const SingleView = (props) => {
         Close
       </button>
       <h3>{item.title}</h3>
+      <Likes key={item.media_id} media_id={item.media_id} />
       {item.media_type.startsWith('image') ? (
         <img src={item.filename} alt={item.description} />
       ) : (
